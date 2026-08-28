@@ -4,7 +4,511 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agro em Foco - Portal de Notícias Agrícolas</title>
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f3f0;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c23 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container-header {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .tagline {
+            font-size: 18px;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #3d6b1f;
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            padding: 0;
+        }
+
+        .nav-link {
+            flex: 1;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-right: 1px solid #2d5016;
+            font-weight: 500;
+        }
+
+        .nav-link:last-child {
+            border-right: none;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: #c9a876;
+            color: #2d5016;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f5f3f0 0%, #e8e0d5 100%);
+            border-radius: 10px;
+            margin-bottom: 60px;
+            border-left: 5px solid #4a7c23;
+        }
+
+        .hero-content h2 {
+            font-size: 42px;
+            color: #2d5016;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* NOTÍCIAS SECTION */
+        .noticias-section {
+            margin-bottom: 80px;
+        }
+
+        .noticias-section h2 {
+            font-size: 36px;
+            color: #2d5016;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .noticias-section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: #4a7c23;
+            margin: 15px auto 0;
+        }
+
+        .noticias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .noticia-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #4a7c23;
+        }
+
+        .noticia-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(45, 80, 22, 0.2);
+        }
+
+        .noticia-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .noticia-content {
+            padding: 25px;
+        }
+
+        .noticia-categoria {
+            display: inline-block;
+            background: #c9a876;
+            color: #2d5016;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .noticia-content h3 {
+            color: #2d5016;
+            margin-bottom: 12px;
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        .noticia-content p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .noticia-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e8e0d5;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .botao-leia-mais {
+            display: inline-block;
+            background: #4a7c23;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .botao-leia-mais:hover {
+            background: #3d6b1f;
+            box-shadow: 0 4px 8px rgba(45, 80, 22, 0.3);
+        }
+
+        /* COMENTÁRIOS SECTION */
+        .comentarios-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 80px;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.1);
+            border-left: 5px solid #4a7c23;
+        }
+
+        .comentarios-section h2 {
+            font-size: 36px;
+            color: #2d5016;
+            margin-bottom: 12px;
+        }
+
+        .comentarios-descricao {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .comentarios-form {
+            background: #f5f3f0;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d5016;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #c9a876;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4a7c23;
+            box-shadow: 0 0 8px rgba(74, 124, 35, 0.2);
+        }
+
+        .botao-enviar {
+            background: #4a7c23;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .botao-enviar:hover {
+            background: #3d6b1f;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3);
+        }
+
+        .comentarios-lista {
+            margin-top: 30px;
+        }
+
+        .comentario-item {
+            background: #f5f3f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #c9a876;
+        }
+
+        .comentario-autor {
+            font-weight: bold;
+            color: #2d5016;
+            margin-bottom: 5px;
+        }
+
+        .comentario-data {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .comentario-texto {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* CONTATO SECTION */
+        .contato-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 80px;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.1);
+            border-left: 5px solid #4a7c23;
+        }
+
+        .contato-section h2 {
+            font-size: 36px;
+            color: #2d5016;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .contato-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contato-info {
+            background: #f5f3f0;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contato-info:hover {
+            background: #e8e0d5;
+            box-shadow: 0 6px 12px rgba(45, 80, 22, 0.15);
+        }
+
+        .contato-info h3 {
+            color: #2d5016;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .contato-info p {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .contato-info a {
+            color: #4a7c23;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .contato-info a:hover {
+            color: #3d6b1f;
+            text-decoration: underline;
+        }
+
+        .contato-desc {
+            font-size: 14px;
+            color: #999;
+            margin-top: 10px !important;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-block;
+            background: #4a7c23;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .social-link:hover {
+            background: #3d6b1f;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #2d5016;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 32px;
+            }
+
+            .tagline {
+                font-size: 14px;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            .nav-link {
+                flex: 1 1 50%;
+                border-right: 1px solid #2d5016;
+                border-bottom: 1px solid #2d5016;
+            }
+
+            .hero-content h2 {
+                font-size: 28px;
+            }
+
+            .noticias-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .noticias-section h2 {
+                font-size: 28px;
+            }
+
+            .comentarios-section,
+            .contato-section {
+                padding: 20px;
+            }
+
+            .contato-content {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 20px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 24px;
+            }
+
+            .header {
+                padding: 20px 10px;
+            }
+
+            .hero-content h2 {
+                font-size: 20px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+            }
+
+            .nav-link {
+                padding: 12px 10px;
+                font-size: 12px;
+            }
+
+            .noticias-section h2 {
+                font-size: 22px;
+            }
+
+            .noticia-content h3 {
+                font-size: 16px;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="header">
@@ -201,6 +705,70 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        // Função para adicionar comentário
+        document.getElementById('formComentarios').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const assunto = document.getElementById('assunto').value;
+            const mensagem = document.getElementById('mensagem').value;
+
+            if (nome && email && assunto && mensagem) {
+                const comentario = document.createElement('div');
+                comentario.className = 'comentario-item';
+                
+                const hoje = new Date();
+                const dataFormatada = hoje.toLocaleDateString('pt-BR') + ' às ' + hoje.toLocaleTimeString('pt-BR');
+
+                comentario.innerHTML = `
+                    <div class="comentario-autor">${nome}</div>
+                    <div class="comentario-data">${dataFormatada}</div>
+                    <div style="margin-bottom: 8px; font-size: 12px; color: #4a7c23; font-weight: bold;">Assunto: ${assunto}</div>
+                    <div class="comentario-texto">${mensagem}</div>
+                `;
+
+                document.getElementById('comentariosLista').insertBefore(comentario, document.getElementById('comentariosLista').firstChild);
+                
+                document.getElementById('formComentarios').reset();
+                alert('Comentário enviado com sucesso! Obrigado por participar do Agro em Foco.');
+            }
+        });
+
+        // Scroll suave para seções
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Marcar nav link como ativo ao scrollar
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
